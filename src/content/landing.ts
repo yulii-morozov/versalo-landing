@@ -15,9 +15,10 @@ export interface Plan {
 export const hero = {
   eyebrow: 'For Shopify store owners',
   headline: 'Sell in 30 languages by Friday',
-  lead: 'Versalo translates your whole Shopify store into 30 languages in one click: products, collections, checkout and order emails. No developers and no copy-paste.',
+  lead: 'Translate your whole Shopify store, from products to checkout and emails, in one click. No developers, no copy-paste.',
   primaryCta: 'Start free trial',
-  secondaryCta: 'See pricing',
+  priceNote: 'Cancel anytime',
+  secondaryCta: "What's included",
   languages: ['English', 'Deutsch', 'Français', 'Español', 'Italiano', '日本語', 'Português', 'Nederlands', '한국어', 'Polski', 'Svenska', '+19 more'],
 };
 

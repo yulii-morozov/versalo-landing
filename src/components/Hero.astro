@@ -1,5 +1,5 @@
 ---
-import { hero } from '../content/landing';
+import { hero, starterPlan } from '../content/landing';
 ---
 <section class="hero">
   <div class="wrap">
@@ -8,7 +8,9 @@ import { hero } from '../content/landing';
     <p class="lead">{hero.lead}</p>
     <div class="hero__cta">
       <a class="btn" href="#signup">{hero.primaryCta}</a>
-      <a class="link" href="#pricing">{hero.secondaryCta}</a>
+      <p class="hero__note">
+        <strong>{starterPlan.name} ${starterPlan.price}/{starterPlan.period}</strong> · {hero.priceNote} · <a class="link" href="#pricing">{hero.secondaryCta}</a>
+      </p>
     </div>
     <ul class="langs" aria-label="Some of the supported languages">
       {hero.languages.map((language) => <li>{language}</li>)}

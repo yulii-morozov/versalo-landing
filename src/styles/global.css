@@ -31,7 +31,10 @@ p { margin: 0 0 1em; }
 
 .hero { padding: 56px 0 48px; background: linear-gradient(180deg, #e6f2ef 0%, #fbfaf7 100%); }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; color: #2f7d70; }
-.hero h1 { font-size: clamp(2.1rem, 7vw, 3.8rem); letter-spacing: -.03em; color: #0f3d3e; max-width: 14ch; }
+.hero h1 { font-size: clamp(2.1rem, 7vw, 3.8rem); letter-spacing: -.03em; color: #0f3d3e; }
+.hero__note { margin: 0; color: #2c3b39; font-size: .95rem; }
+.hero__note strong { color: #0f3d3e; }
+.hero__note a { white-space: nowrap; }
 .lead { font-size: 1.15rem; max-width: 56ch; color: #2c3b39; }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 24px 0 28px; }
 .langs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -77,6 +80,7 @@ p { margin: 0 0 1em; }
   .grid { grid-template-columns: repeat(3, 1fr); }
   .pricing__in { grid-template-columns: 1fr 1fr; }
   .price-card { justify-self: end; }
+  .hero h1 { max-width: 14ch; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 [data-form-error]:empty { min-height: 0; margin: 0; }
