@@ -43,3 +43,12 @@ describe('HttpLeadService', () => {
     await expect(new HttpLeadService('/api/leads').submit({ name: 'A', email: 'a@b.co' })).rejects.toThrow('500');
   });
 });
+
+describe('HttpLeadService timeout', () => {
+  it('passes an abort signal so a hung endpoint cannot block the form forever', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 201 });
+    vi.stubGlobal('fetch', fetchMock);
+    await new HttpLeadService('/api/leads').submit({ name: 'Anna', email: 'anna@store.com' });
+    expect(fetchMock.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
+  });
+});

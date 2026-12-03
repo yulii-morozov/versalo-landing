@@ -6,7 +6,7 @@ import { signup } from '../content/landing';
     <h2 id="signup-title">{signup.title}</h2>
     <p class="muted">{signup.subtitle}</p>
 
-    <form id="signup-form" class="form" novalidate>
+    <form id="signup-form" class="form" method="post" action="#signup" novalidate>
       <div class="field">
         <label for="name">Name</label>
         <input id="name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="name-error" required />
@@ -20,6 +20,7 @@ import { signup } from '../content/landing';
       <button class="btn btn--block" type="submit">{signup.submit}</button>
       <p class="error" data-form-error role="alert"></p>
       <p class="fine">{signup.fine}</p>
+      <noscript><p class="error">Please turn on JavaScript to sign up.</p></noscript>
     </form>
 
     <div id="signup-success" class="success" role="status" tabindex="-1" hidden>

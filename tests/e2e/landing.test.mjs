@@ -117,6 +117,30 @@ await check('no console errors', async () => {
   assert.deepEqual(consoleErrors, []);
 });
 
+await check('first screen on a 390px phone shows the CTA and the price', async () => {
+  const phone = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
+  const p = await phone.newPage();
+  await p.goto(url, { waitUntil: 'load' });
+  const cta = await p.locator('.hero .btn').boundingBox();
+  const price = await p.locator('.hero__note').boundingBox();
+  assert.ok(cta && cta.y + cta.height <= 664, `CTA below the fold at ${cta?.y}`);
+  assert.ok(price && price.y + price.height <= 664, `price below the fold at ${price?.y}`);
+  assert.match(await p.locator('.hero__note').innerText(), /\$19\/month/);
+  await phone.close();
+});
+
+await check('without JavaScript the form never puts the email in the URL', async () => {
+  const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const p = await noJs.newPage();
+  await p.goto(url, { waitUntil: 'load' });
+  await p.fill('#name', 'Anna');
+  await p.fill('#email', 'anna@store.com');
+  await Promise.all([p.waitForLoadState('load'), p.click('#signup-form button[type=submit]')]);
+  await p.waitForTimeout(500);
+  assert.ok(!p.url().includes('anna'), `PII in URL: ${p.url()}`);
+  await noJs.close();
+});
+
 await page.screenshot({ path: 'tests/e2e/screenshot-390.png', fullPage: true });
 await browser.close();
 

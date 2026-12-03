@@ -9,13 +9,17 @@ export class DemoLeadService implements LeadService {
 }
 
 export class HttpLeadService implements LeadService {
-  constructor(private readonly endpoint: string) {}
+  constructor(
+    private readonly endpoint: string,
+    private readonly timeoutMs = 10000,
+  ) {}
 
   async submit(lead: LeadInput): Promise<void> {
     const response = await fetch(this.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(lead),
+      signal: AbortSignal.timeout(this.timeoutMs),
     });
     if (!response.ok) throw new Error(`Lead submit failed with ${response.status}`);
   }

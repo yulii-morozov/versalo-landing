@@ -27,7 +27,7 @@ describe('validateEmail', () => {
     },
   );
 
-  it.each(['anna@store.com', 'a.b+shop@sub.store.co.uk', ' anna@store.com '])('accepts %j', (value) => {
+  it.each(['anna@store.com', 'a.b+shop@sub.store.co.uk', ' anna@store.com ', "o'brien@store.com", 'x@my-shop.io'])('accepts %j', (value) => {
     expect(validateEmail(value)).toBeUndefined();
   });
 });
@@ -43,5 +43,22 @@ describe('validateLead', () => {
       ok: true,
       lead: { name: 'Anna', email: 'anna@store.com' },
     });
+  });
+});
+
+describe('security review', () => {
+  it.each(['anna@store.com<script>', 'anna@store.com"onmouseover=x', "anna@sto'e.com", 'anna@store.c0m', 'an<b>na@store.com'])(
+    'rejects email with markup or junk %j',
+    (value) => {
+      expect(validateEmail(value)).toBe(messages.emailInvalid);
+    },
+  );
+
+  it.each(['\u200B', '\u200B\u200C\u200D', '\uFEFF ', '\u00A0\u2060'])('rejects invisible-only name %j', (value) => {
+    expect(validateName(value)).toBe(messages.nameRequired);
+  });
+
+  it('rejects names with control characters', () => {
+    expect(validateName('Anna\u0000')).toBe(messages.nameInvalid);
   });
 });
