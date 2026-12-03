@@ -1,0 +1,17 @@
+---
+import { hero } from '../content/landing';
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{hero.eyebrow}</p>
+    <h1>{hero.headline}</h1>
+    <p class="lead">{hero.lead}</p>
+    <div class="hero__cta">
+      <a class="btn" href="#signup">{hero.primaryCta}</a>
+      <a class="link" href="#pricing">{hero.secondaryCta}</a>
+    </div>
+    <ul class="langs" aria-label="Some of the supported languages">
+      {hero.languages.map((language) => <li>{language}</li>)}
+    </ul>
+  </div>
+</section>

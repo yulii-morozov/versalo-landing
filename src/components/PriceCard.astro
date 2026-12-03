@@ -1,0 +1,18 @@
+---
+import type { Plan } from '../content/landing';
+
+interface Props {
+  plan: Plan;
+  cta: string;
+}
+
+const { plan, cta } = Astro.props;
+---
+<div class="price-card">
+  <h3 class="price-card__name">{plan.name}</h3>
+  <p class="price-card__price"><span class="amount">${plan.price}</span><span class="per">/{plan.period}</span></p>
+  <ul class="ticks">
+    {plan.features.map((feature) => <li>{feature}</li>)}
+  </ul>
+  <a class="btn btn--block" href="#signup">{cta}</a>
+</div>

@@ -1,0 +1,17 @@
+---
+import { benefits } from '../content/landing';
+---
+<section class="benefits" aria-labelledby="benefits-title">
+  <div class="wrap">
+    <h2 id="benefits-title">{benefits.title}</h2>
+    <div class="grid">
+      {benefits.items.map((item, index) => (
+        <article class="card">
+          <span class="card__num" aria-hidden="true">{index + 1}</span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import PriceCard from './PriceCard.astro';
+import { pricing, starterPlan } from '../content/landing';
+---
+<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap pricing__in">
+    <div>
+      <h2 id="pricing-title">{pricing.title}</h2>
+      <p class="muted">{pricing.subtitle}</p>
+    </div>
+    <PriceCard plan={starterPlan} cta={pricing.cta} />
+  </div>
+</section>

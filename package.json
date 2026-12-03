@@ -1,0 +1,23 @@
+{
+  "name": "versalo-landing",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "og": "node scripts/og.mjs",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/landing.test.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

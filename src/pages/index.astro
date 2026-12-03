@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Benefits from '../components/Benefits.astro';
+import Pricing from '../components/Pricing.astro';
+import SignupForm from '../components/SignupForm.astro';
+import Footer from '../components/Footer.astro';
+import { seo } from '../config/site';
+---
+<Base {...seo}>
+  <Header />
+  <main>
+    <Hero />
+    <Benefits />
+    <Pricing />
+    <SignupForm />
+  </main>
+  <Footer />
+</Base>

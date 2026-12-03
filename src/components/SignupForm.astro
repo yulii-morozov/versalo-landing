@@ -1,0 +1,44 @@
+---
+import { signup } from '../content/landing';
+---
+<section class="signup" id="signup" aria-labelledby="signup-title">
+  <div class="wrap signup__in">
+    <h2 id="signup-title">{signup.title}</h2>
+    <p class="muted">{signup.subtitle}</p>
+
+    <form id="signup-form" class="form" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="name-error" required />
+        <p class="error" id="name-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="email-error" required />
+        <p class="error" id="email-error" aria-live="polite"></p>
+      </div>
+      <button class="btn btn--block" type="submit">{signup.submit}</button>
+      <p class="error" data-form-error role="alert"></p>
+      <p class="fine">{signup.fine}</p>
+    </form>
+
+    <div id="signup-success" class="success" role="status" tabindex="-1" hidden>
+      <h3>{signup.successTitle}</h3>
+      <p id="signup-success-text"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountSignupForm } from '../ui/signupForm';
+  import { createLeadService } from '../services/leadService';
+  import { trackLead } from '../services/analytics';
+
+  mountSignupForm({
+    form: document.getElementById('signup-form') as HTMLFormElement,
+    success: document.getElementById('signup-success') as HTMLElement,
+    successText: document.getElementById('signup-success-text') as HTMLElement,
+    service: createLeadService(import.meta.env.PUBLIC_LEAD_ENDPOINT),
+    onLead: trackLead,
+  });
+</script>
